@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "name": "Homelab Environment",
+    "description": "Development state overview across all projects and services",
+    "owner": "ortiq01"
+  },
+  "services": [
+    {
+      "id": "mcp-server-prox",
+      "name": "MCP Server Proxmox",
+      "category": "infrastructure",
+      "description": "Model Context Protocol server for managing Proxmox VE clusters — VM and LXC lifecycle, storage, and operations via AI agents.",
+      "status": "active",
+      "devStatus": "in-dev",
+      "repo": "ortiq01/mcp-server-prox",
+      "technologies": ["Node.js", "MCP Protocol", "Proxmox API"],
+      "runtime": "LXC on Proxmox",
+      "architectureNotes": "Exposes Proxmox management via MCP API consumed by AI agents. Includes DNS, meeting notes, and operations documentation.",
+      "features": [
+        { "name": "VM lifecycle management", "status": "done" },
+        { "name": "LXC management", "status": "done" },
+        { "name": "Storage operations", "status": "in-dev" },
+        { "name": "Meeting notes pipeline", "status": "planned" },
+        { "name": "Operations runbooks", "status": "in-dev" }
+      ]
+    },
+    {
+      "id": "dns-technitium",
+      "name": "DNS Technitium",
+      "category": "infrastructure",
+      "description": "Self-hosted DNS server using Technitium DNS for internal name resolution and split-horizon DNS.",
+      "status": "active",
+      "devStatus": "stable",
+      "repo": "ortiq01/DNS_TECHNITIUM",
+      "technologies": ["Technitium DNS", "LXC"],
+      "runtime": "LXC on Proxmox",
+      "architectureNotes": "Internal DNS resolver. Config tracked in git for reproducible deployments.",
+      "features": [
+        { "name": "Internal DNS resolution", "status": "done" },
+        { "name": "Split-horizon DNS", "status": "done" },
+        { "name": "Config-as-code", "status": "done" }
+      ]
+    },
+    {
+      "id": "homeassistant-lxc",
+      "name": "Home Assistant LXC Deployment",
+      "category": "automation",
+      "description": "Home Assistant deployment automated via LXC provisioning scripts on Proxmox.",
+      "status": "active",
+      "devStatus": "stable",
+      "repo": "ortiq01/homeassistant-lxc-deployment",
+      "technologies": ["Home Assistant", "Bash", "LXC", "Proxmox"],
+      "runtime": "LXC on Proxmox",
+      "architectureNotes": "Scripted LXC deployment for reproducible Home Assistant setup.",
+      "features": [
+        { "name": "Automated LXC provisioning", "status": "done" },
+        { "name": "HA configuration backup", "status": "done" },
+        { "name": "Upgrade automation", "status": "in-dev" }
+      ]
+    },
+    {
+      "id": "digital-office-assistant",
+      "name": "Digital Office Assistant",
+      "category": "ai",
+      "description": "Local-first office assistant that monitors email, classifies messages, extracts action items, and performs trusted follow-up actions via n8n workflows.",
+      "status": "planned",
+      "devStatus": "planning",
+      "repo": null,
+      "technologies": ["n8n", "Node.js", "React", "Local LLM", "VM451"],
+      "runtime": "VM / LXC",
+      "architectureNotes": "Four runtime boundaries: n8n orchestration, backend worker, frontend dashboard, local AI inference on VM451.",
+      "features": [
+        { "name": "Email monitoring", "status": "planned" },
+        { "name": "Email classification & prioritization", "status": "planned" },
+        { "name": "Action item extraction", "status": "planned" },
+        { "name": "Telegram notifications", "status": "planned" },
+        { "name": "Google Tasks / Calendar integration", "status": "planned" },
+        { "name": "Operator dashboard", "status": "planned" },
+        { "name": "Local AI inference (VM451)", "status": "planned" }
+      ]
+    },
+    {
+      "id": "meeting-notes-agent",
+      "name": "Meeting Notes Agent",
+      "category": "ai",
+      "description": "Captures Teams meeting audio on Windows via WASAPI loopback, uploads to VM451 for GPU transcription and LLM summarization.",
+      "status": "planned",
+      "devStatus": "planning",
+      "repo": null,
+      "technologies": ["Python", "WASAPI", "Whisper", "n8n", "VM451 GPU"],
+      "runtime": "Windows (capture) + VM451 (AI processing)",
+      "architectureNotes": "Audio captured on Windows where it is decrypted. VM451 handles all AI work. Raw audio deleted after summary.",
+      "features": [
+        { "name": "WASAPI loopback capture", "status": "planned" },
+        { "name": "Audio upload to VM451", "status": "planned" },
+        { "name": "GPU transcription (Whisper)", "status": "planned" },
+        { "name": "LLM summarization", "status": "planned" },
+        { "name": "n8n workflow orchestration", "status": "planned" }
+      ]
+    },
+    {
+      "id": "homepage-dashboard",
+      "name": "Homepage Dashboard",
+      "category": "monitoring",
+      "description": "Personal homepage/start page with links and widgets for homelab services.",
+      "status": "active",
+      "devStatus": "in-dev",
+      "repo": null,
+      "technologies": ["Web", "Dashboard"],
+      "runtime": "LXC / Web server",
+      "architectureNotes": "Central homepage for quick access to all homelab services.",
+      "features": [
+        { "name": "Service links", "status": "done" },
+        { "name": "Status widgets", "status": "in-dev" }
+      ]
+    },
+    {
+      "id": "nexus",
+      "name": "Nexus Repository",
+      "category": "infrastructure",
+      "description": "Sonatype Nexus repository manager for hosting internal packages and container images.",
+      "status": "active",
+      "devStatus": "stable",
+      "repo": null,
+      "technologies": ["Nexus OSS", "Docker", "Maven"],
+      "runtime": "VM / LXC",
+      "architectureNotes": "Internal artifact repository. Used for storing private packages and proxy of public registries.",
+      "features": [
+        { "name": "Docker registry", "status": "done" },
+        { "name": "npm proxy", "status": "in-dev" }
+      ]
+    },
+    {
+      "id": "gm-exec",
+      "name": "GM Exec",
+      "category": "tooling",
+      "description": "Execution utility maintained under AnEntrypoint organization.",
+      "status": "active",
+      "devStatus": "stable",
+      "repo": "AnEntrypoint/gm-exec",
+      "technologies": [],
+      "runtime": "",
+      "architectureNotes": "",
+      "features": []
+    },
+    {
+      "id": "dev-state",
+      "name": "Dev State Dashboard",
+      "category": "monitoring",
+      "description": "This application. Provides a relational overview of all environment developments from an architecture and functional perspective.",
+      "status": "active",
+      "devStatus": "in-dev",
+      "repo": "ortiq01/dev-state",
+      "technologies": ["React", "Vite", "JavaScript"],
+      "runtime": "Static web app",
+      "architectureNotes": "Manually curated via environment.json. Single source of truth for dev state across all services.",
+      "features": [
+        { "name": "Service cards with status", "status": "done" },
+        { "name": "Filter by category and status", "status": "done" },
+        { "name": "Feature breakdown per service", "status": "done" },
+        { "name": "Architecture notes", "status": "done" },
+        { "name": "Edit UI (no-code config)", "status": "planned" }
+      ]
+    }
+  ]
+}
